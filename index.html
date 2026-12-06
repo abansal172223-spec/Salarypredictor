@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+
+    <title>WORTHLY — Professional Salary Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <a href="#" class="brand">
+                <div class="brand-icon">W</div>
+                <div>
+                    WORTHLY<span>.</span>
+                    <small>CAREER INTELLIGENCE</small>
+                </div>
+            </a>
+
+            <div class="header-right">
+                <div class="engine-status">
+                    <span class="status-dot"></span>
+                    ANALYSIS ENGINE ONLINE
+                </div>
+                <div class="avatar">W</div>
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span></span> PROFESSIONAL MARKET VALUATION
+                </div>
+
+                <h1>
+                    Discover your<br>
+                    <span>professional worth.</span>
+                </h1>
+
+                <p>
+                    Your skills have a market value.
+                    Understand your earning potential through
+                    a comprehensive professional profile assessment.
+                </p>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <strong>12+</strong>
+                        <span>Career industries</span>
+                    </div>
+
+                    <div>
+                        <strong>40+</strong>
+                        <span>Professional roles</span>
+                    </div>
+
+                    <div>
+                        <strong>360°</strong>
+                        <span>Profile assessment</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="hero-symbol">₹</div>
+                <div class="floating-tag tag-one">CAREER VALUE</div>
+                <div class="floating-tag tag-two">MARKET INSIGHTS</div>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN APPLICATION -->
+
+        <main class="main-layout">
+
+            <!-- PROFILE FORM -->
+
+            <section class="panel form-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-number">01 / YOUR PROFILE</span>
+                        <h2>Build your professional identity</h2>
+                        <p>Complete your profile to generate a valuation.</p>
+                    </div>
+
+                    <div class="heading-icon">✦</div>
+
+                </div>
+
+
+                <form id="salaryForm">
+
+                    <!-- BASIC INFORMATION -->
+
+                    <div class="form-section">
+
+                        <div class="form-title">
+                            <span class="number">01</span>
+                            <h3>Personal information</h3>
+                        </div>
+
+                        <div class="field">
+                            <label for="fullName">Full name</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name">
+                        </div>
+
+                        <div class="field">
+                            <label for="industry">Career industry</label>
+
+                            <select id="industry" required>
+                                <option value="">Choose your industry</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="jobRole">Professional specialization</label>
+
+                            <select id="jobRole" required disabled>
+                                <option value="">Select an industry first</option>
+                            </select>
+                        </div>
+
+                        <div class="field-row">
+
+                            <div class="field">
+                                <label for="experience">Experience (years)</label>
+                                <input type="number" id="experience" min="0" max="50" step="0.5" placeholder="e.g. 3"
+                                    required>
+                            </div>
+
+                            <div class="field">
+                                <label for="qualification">Education</label>
+
+                                <select id="qualification">
+                                    <option value="highschool">High School</option>
+                                    <option value="diploma">Diploma</option>
+                                    <option value="bachelor" selected>Bachelor's</option>
+                                    <option value="master">Master's</option>
+                                    <option value="phd">PhD</option>
+                                    <option value="professional">Professional Qualification</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MARKET PREFERENCES -->
+
+                    <div class="form-section">
+
+                        <div class="form-title">
+                            <span class="number">02</span>
+                            <h3>Target job market</h3>
+                        </div>
+
+                        <div class="field">
+                            <label for="city">Preferred location</label>
+
+                            <select id="city">
+                                <option value="metro">Metro — Bengaluru, Mumbai, Delhi NCR</option>
+                                <option value="tier2">Tier 2 — Chandigarh, Jaipur, Indore</option>
+                                <option value="other">Other Indian locations</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="company">Target employer</label>
+
+                            <select id="company">
+                                <option value="startup">Startup</option>
+                                <option value="mid" selected>Mid-sized company</option>
+                                <option value="mnc">Large MNC / Enterprise</option>
+                                <option value="remote">International remote employer</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="seniority">Professional level</label>
+
+                            <select id="seniority">
+                                <option value="auto">Determine from experience</option>
+                                <option value="junior">Junior</option>
+                                <option value="mid">Mid-level</option>
+                                <option value="senior">Senior</option>
+                                <option value="lead">Lead / Executive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- SKILLS -->
+
+                    <div class="form-section">
+
+                        <div class="form-title">
+                            <span class="number">03</span>
+                            <h3>Skills and expertise</h3>
+                        </div>
+
+                        <div class="field">
+                            <label for="skills">Professional skills</label>
+
+                            <textarea id="skills" rows="5"
+                                placeholder="Python, leadership, financial analysis, project management..."></textarea>
+
+                            <small class="field-hint">
+                                Separate skills with commas. You can also upload a portfolio below.
+                            </small>
+                        </div>
+
+                        <div class="field">
+                            <label for="proficiency">Overall proficiency</label>
+
+                            <select id="proficiency">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate" selected>Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROJECTS -->
+
+                    <div class="form-section">
+
+                        <div class="form-title">
+                            <span class="number">04</span>
+                            <h3>Professional achievements</h3>
+                        </div>
+
+                        <div class="field">
+                            <label for="projects">Projects and work experience</label>
+
+                            <textarea id="projects" rows="5"
+                                placeholder="Describe your projects, internships, leadership responsibilities, achievements and measurable results..."></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="certifications">Certifications and awards</label>
+
+                            <input type="text" id="certifications" placeholder="Professional certifications, awards...">
+                        </div>
+
+                    </div>
+
+
+                    <!-- PORTFOLIO -->
+
+                    <div class="form-section">
+
+                        <div class="form-title">
+                            <span class="number">05</span>
+                            <h3>Portfolio intelligence</h3>
+                        </div>
+
+                        <p class="field-hint upload-description">
+                            Upload your resume, portfolio or professional profile.
+                            We will extract readable text and identify relevant skills.
+                        </p>
+
+                        <label for="portfolio" class="upload-area" id="uploadArea">
+
+                            <div class="upload-icon">↑</div>
+
+                            <strong>Upload your portfolio</strong>
+
+                            <span>Drag and drop or browse your files</span>
+
+                            <small>PDF · DOCX · TXT · Maximum 10 MB</small>
+
+                            <input type="file" id="portfolio" accept=".pdf,.docx,.txt">
+
+                        </label>
+
+                        <div id="fileStatus" class="file-status">
+                            No document uploaded.
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="analyze-btn" id="analyzeBtn">
+                        <span>Generate my salary valuation</span>
+                        <span class="arrow">→</span>
+                    </button>
+
+                    <p class="privacy-note">
+                        Your document is processed locally in your browser.
+                        It is not uploaded to a server.
+                    </p>
+
+                </form>
+
+            </section>
+
+
+            <!-- RESULTS DASHBOARD -->
+
+            <section class="panel results-panel" id="resultsPanel">
+
+                <!-- EMPTY STATE -->
+
+                <div id="placeholder" class="placeholder">
+
+                    <div class="placeholder-art">
+                        <div class="placeholder-inner">₹</div>
+                    </div>
+
+                    <span class="section-number">YOUR VALUATION AWAITS</span>
+
+                    <h2>Your professional<br>market value.</h2>
+
+                    <p>
+                        Complete your profile and generate your
+                        personalized career valuation report.
+                    </p>
+
+                    <div class="placeholder-features">
+
+                        <div>✓ Skill intelligence</div>
+                        <div>✓ Salary benchmarking</div>
+                        <div>✓ Professional assessment</div>
+                        <div>✓ Career growth insights</div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REPORT -->
+
+                <div id="results" hidden>
+
+                    <div class="report-heading">
+
+                        <div>
+                            <span class="section-number">02 / ANALYSIS REPORT</span>
+                            <h2>Market valuation</h2>
+                            <p id="resultSubtitle">Professional assessment</p>
+                        </div>
+
+                        <span class="report-status">
+                            <i></i> COMPLETE
+                        </span>
+
+                    </div>
+
+
+                    <!-- SALARY -->
+
+                    <div class="salary-card">
+
+                        <div class="salary-top">
+                            <span>ESTIMATED ANNUAL COMPENSATION</span>
+                            <span>INDIA · INR</span>
+                        </div>
+
+                        <div id="salaryValue" class="salary-value">
+                            ₹0 LPA
+                        </div>
+
+                        <div class="salary-range">
+
+                            <span>Indicative salary range</span>
+
+                            <strong id="salaryRange">₹0 – ₹0</strong>
+
+                        </div>
+
+                        <div class="salary-divider"></div>
+
+                        <div class="salary-bottom">
+
+                            <div>
+                                <span>Monthly equivalent</span>
+                                <strong id="monthlySalary">₹0</strong>
+                            </div>
+
+                            <div>
+                                <span>Profile score</span>
+                                <strong id="profileScore">0/100</strong>
+                            </div>
+
+                        </div>
+
+                        <p class="salary-note">
+                            Model-based estimate, not a guaranteed job offer
+                            or statistically validated confidence interval.
+                        </p>
+
+                    </div>
+
+
+                    <!-- SCORE -->
+
+                    <div class="result-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h3>Professional profile strength</h3>
+                                <p>Your profile assessment score</p>
+                            </div>
+                        </div>
+
+                        <div class="score-display">
+
+                            <div class="score-circle" id="scoreCircle">
+                                <strong id="scoreNumber">0</strong>
+                                <span>OUT OF 100</span>
+                            </div>
+
+                            <div class="score-description">
+                                <strong id="scoreTitle">Profile analysis</strong>
+                                <p id="scoreDescription">
+                                    Your assessment will appear here.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHART -->
+
+                    <div class="result-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h3>Salary positioning</h3>
+                                <p>Illustrative role benchmark versus your estimate</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="salaryChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <!-- SKILLS -->
+
+                    <div class="result-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h3>Skill intelligence</h3>
+                                <p>Role-specific benchmark skill coverage</p>
+                            </div>
+                        </div>
+
+                        <div class="skill-summary" id="skillSummary"></div>
+
+                        <div class="skill-results" id="skillResults"></div>
+
+                    </div>
+
+
+                    <!-- FACTORS -->
+
+                    <div class="result-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h3>Profile breakdown</h3>
+                                <p>Assessment of your professional credentials</p>
+                            </div>
+                        </div>
+
+                        <div id="factorResults"></div>
+
+                    </div>
+
+
+                    <!-- RECOMMENDATIONS -->
+
+                    <div class="result-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h3>Career growth intelligence</h3>
+                                <p>Suggested areas for professional development</p>
+                            </div>
+                        </div>
+
+                        <div id="recommendations"></div>
+
+                    </div>
+
+
+                    <div class="report-footer">
+                        <p>
+                            WORTHLY · PROFESSIONAL MARKET VALUATION
+                        </p>
+                        <span id="reportDate"></span>
+                    </div>
+
+                    <button type="button" class="reset-btn" id="resetBtn">
+                        ↻ Create a new assessment
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <div class="footer-brand">WORTHLY<span>.</span></div>
+
+            <p>Know your skills. Understand your value.</p>
+
+            <small>Independent career intelligence prototype</small>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
